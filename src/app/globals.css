@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #09090b;
+    color: #e4e4e7;
+  }
+  a {
+    color: #60a5fa;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+}

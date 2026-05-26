@@ -1,0 +1,37 @@
+---
+title: "Rolling out distributed tracing"
+summary: "Adding OpenTelemetry to a 30-service backend without taking it down."
+client: "Mid-sized SaaS (~150 engineers)"
+year: 2025
+tags: [platform, observability]
+---
+
+## Context
+
+The platform had ~30 services, 5 languages, and only fragmented logging. Cross-service debugging was "ask everyone to grep their logs around 14:32 UTC for request_id X". Bad incidents lasted 4-6 hours just to root-cause.
+
+## My role
+
+Platform lead on the 4-engineer infra team. 8 months from "we should do this" to "every service emits traces by default".
+
+## What we did
+
+1. **Lighthouse service** — picked the noisiest, highest-traffic service. Instrumented it end-to-end. Established the patterns.
+2. **Tooling** — wrote a small library per language that hides the OpenTelemetry SDK quirks. Bundled it into the standard service template.
+3. **Migration plan** — sorted services by "ease × value". Rolled out ~3 per week with a 2-week soak period each.
+4. **Cost guard rails** — sampling was the lever. Started at 100% on dev, 10% on prod, with full sampling for errors.
+
+## Outcomes
+
+- Mean time to root cause: 4-6 hours → ~30 min
+- All 30 services emitting traces within 8 months
+- Cost: ~$8K/month at the planned sampling rates
+- Adoption: tracing dashboard is the most-visited engineering tool 3 months after rollout
+
+## What I'd do differently
+
+Cost guard rails should have been week 1, not month 3. We had a 4-day "we're at $40K/month" spike when one service hit 1000x normal traffic and the trace volume scaled with it. The fix was easy; I should have set the alarm before it could happen.
+
+## What I learned
+
+That platform work requires being a salesperson AND an engineer. The first three services I instrumented took 3x the technical effort to convince the team it was worth their time. Once we had the lighthouse case study with real "we found this bug in 5 min instead of 5 hours" stories, the rest of the rollout sold itself.

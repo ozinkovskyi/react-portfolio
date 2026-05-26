@@ -1,0 +1,37 @@
+---
+title: "Rebuilding the payments stack"
+summary: "Migrating from a monolithic stripe integration to a typed, idempotent service."
+client: "Confidential fintech"
+year: 2024
+tags: [backend, payments, distributed-systems]
+---
+
+## Context
+
+The company had grown from $1M ARR to $20M in 18 months. The payments code — a single 4000-line file that called Stripe directly from inside the API monolith — was the single biggest source of incidents. Every refund flow was a 3-step manual operation. Every chargeback meant a database fix in production.
+
+## My role
+
+Tech lead on a 3-engineer team. 6 months end-to-end.
+
+## What we did
+
+1. **Extract** the payments logic into a service with a typed API
+2. **Add idempotency** at every external call boundary
+3. **Replay-ability**: any payment operation can be re-run from event log if the result is stale or corrupted
+4. **Observability**: every state transition emits a metric + log line with the full context
+
+## Outcomes
+
+- Refund flow went from 3 manual steps to one click — and the click was idempotent
+- Chargeback handling automated end-to-end
+- Incident rate on payments went from ~1/month to ~1/quarter
+- Onboarding new engineers to the payments service: from "1 week" to "1 day"
+
+## What I'd do differently
+
+I'd have introduced the outbox pattern earlier. We tried to use 2PC across our DB and Stripe's API for ~2 months before realizing that the standard "outbox + idempotent worker" pattern was both simpler and more reliable. Probably cost us 6 weeks.
+
+## What I learned
+
+That the right architecture isn't a function of the system — it's a function of the system AND the team's experience. The 4000-line file existed because the original engineers didn't yet have the conceptual vocabulary for "event log" or "saga". Replacing the file was 30% code, 70% education.

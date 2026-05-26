@@ -1,0 +1,39 @@
+---
+title: "Mobile onboarding redesign"
+summary: "Reduced drop-off from 60% to 30% in 6 weeks by removing 14 of 19 steps."
+client: "Series A consumer app"
+year: 2023
+tags: [growth, mobile, product]
+---
+
+## Context
+
+The app had a 19-step onboarding flow that nobody had questioned in 18 months. Drop-off at step 7 was 40%; only ~30% of installs ever saw the app's core feature.
+
+I was brought in as a fractional engineering lead for one quarter. My remit was: anything that would move the activation number.
+
+## What we did
+
+Step 1: instrumented every screen with a "made it to here" event. Built a funnel.
+
+Step 2: looked at the 5 highest-drop-off steps. Asked: what's the user trying to do here? What's the minimum we need?
+
+Step 3: ruthlessly cut. By the end of week 2 we had a prototype with 5 steps instead of 19. Most cuts were "this asked a question we could infer from the device" or "this collected info we never used".
+
+Step 4: shipped behind a feature flag, A/B tested for 2 weeks.
+
+Step 5: rolled out. Iterated on the 2 weakest of the remaining 5 steps.
+
+## Outcomes
+
+- Drop-off: 60% → 30%
+- Activation (users who reached the core feature): 35% → 62%
+- Engineering effort to maintain onboarding code: ~80% lower
+
+## What I'd do differently
+
+Less hand-holding from PM-side, more from design-side. The cuts were technically easy; convincing the team to make them required a level of "what is the actual user value here" conversation that PM and engineering combined didn't quite have. Should have brought design into week 1, not week 3.
+
+## What I learned
+
+That instrumentation before changes lets you sell the changes. Without the funnel chart showing 40% drop at step 7, the team would have rejected my cut proposals as "we worked hard on those steps". With the data, the conversation was different in tone.
